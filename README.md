@@ -7,7 +7,7 @@ This repository measures how reliable small language models are on a financial c
 1. **Data.** The [SaguaroCapital gold news sentiment dataset](https://huggingface.co/datasets/SaguaroCapital/sentiment-analysis-in-commodity-market-gold) (8,456 headlines) is split 70/30 with seed 42. 5,919 headlines are used to train the evaluators and 2,537 are held out. The label (up, down or neutral) comes from the `Price Direction` columns.
 2. **LLM prediction.** Each model is prompted to answer with exactly one of UP, DOWN or NEUTRAL, and the response is normalized.
 3. **True correctness.** $X = 1$ if the answer matches the label and 0 otherwise. Its mean $\mu$ is the model's accuracy.
-4. **Evaluator.** An encoder is fine-tuned on inputs of the form `Headline: ... / LLM answer: ...` to predict $X$ (3 epochs, learning rate 2e-5, maximum length 256). Its prediction $Y$ on the held-out split is the observed feedback.
+4. **Evaluator.** An encoder is fine-tuned on inputs of the form `Headline: ... / LLM answer: ...` to predict $X$ (full fine-tuning with cross-entropy loss, batch size 16, maximum length 256; 1 to 3 epochs and learning rate 2e-5 or 5e-5 depending on the encoder). Its prediction $Y$ on the held-out split is the observed feedback.
 5. **Noise rates.** $\epsilon_1 = P(Y = 0 \mid X = 1)$ is the rate at which correct answers are rejected, and $\epsilon_0 = P(Y = 1 \mid X = 0)$ is the rate at which wrong answers are accepted.
 
 ## Results (held-out split)
